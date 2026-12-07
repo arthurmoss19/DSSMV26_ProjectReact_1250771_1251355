@@ -124,6 +124,30 @@ const reducer = (state = initialState, action) => {
         session: {...initialState.session},
         route: {name: Routes.LOGIN, params: {}},
       };
+
+    case TRIPS_LOADED:
+      return {
+        ...state,
+        trips: action.payload.trips || [],
+      };
+
+    case TRIP_LOADED:
+      return {
+        ...state,
+        trip: action.payload.trip || null,
+      };
+      // @section: locais
+    case CATEGORIES_LOADED:
+      return {
+        ...state,
+        categories: action.payload.categories || [],
+      };
+
+    case PLACES_LOADED:
+      return {
+        ...state,
+        places: action.payload.places || [],
+      };
     default:
       return state;
   }
