@@ -52,3 +52,13 @@ export const loginSuccess = (user) => ({
 export const logout = () => ({
   type: LOGOUT,
 });
+
+export const tripsLoaded = trips => ({
+  type: TRIPS_LOADED,
+  payload: {trips},
+});
+
+export const tripLoaded = trip => ({
+  type: TRIP_LOADED,
+  payload: {trip},
+});
