@@ -34,6 +34,21 @@ const Strings = {
   registerHintPasswordConfirm: 'Repetir palavra-passe',
   registerActionSave: 'Criar conta',
   registerPasswordMismatch: 'As palavras-passe não coincidem.',
+
+  tripsMenuLogout: 'Sair',
+  tripsNew: 'Nova viagem',
+  tripsEmpty: 'Ainda não tem viagens. Toque em Nova viagem para criar.',
+  tripsNewTitle: 'Nova viagem',
+  tripsLabelTitle: 'Título',
+  tripsLabelDescription: 'Descrição',
+  tripsLabelStartDate: 'Data de início',
+  tripsLabelEndDate: 'Data de fim',
+  tripsDeleteTitle: 'Apagar viagem',
+  tripsDeleteMessage: 'Quer apagar a viagem "%s"? Esta ação não pode ser anulada.',
+  tripsOwnerOnly: 'Só o proprietário da viagem pode editá-la ou apagá-la.',
+  tripDetailDefaultTitle: 'Viagem',
+  tripsDurationSingular: 'dia',
+  tripsDurationPlural: 'dias',
 };
 
 export default Strings;
