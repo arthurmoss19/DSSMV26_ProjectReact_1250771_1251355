@@ -9,14 +9,7 @@ export default class PlaceRepository extends BaseRepository {
     this.photos = new PhotoRepository();
   }
 
-  getPlaces(tripId, callback) {
-    const promise = RestDbApi.getPlaces(
-      this.filter('tripId', tripId),
-      this.orderBy('visitedAt', true),
-    ).then((list) => (list || []).map(Place.fromJson));
-    this.enqueue(promise, callback);
-  }
-
+ 
   getPlace(placeId, callback) {
     const promise = RestDbApi.getPlace(placeId).then(Place.fromJson);
     this.enqueue(promise, callback);
