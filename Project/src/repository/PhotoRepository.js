@@ -9,7 +9,14 @@ import ImageUtils from '../util/ImageUtils';
 import Strings from '../util/Strings';
 
 
-
+export default class PhotoRepository extends BaseRepository {
+  getPhotos(placeId, callback) {
+    const promise = RestDbApi.getPhotos(
+      this.filter('placeId', placeId),
+      this.orderBy('takenAt', false),
+    ).then((list) => (list || []).map(Photo.fromJson));
+    this.enqueue(promise, callback);
+  }
 
   upload(file, placeId, caption, callback) {
     if (!file || !file.uri) {
