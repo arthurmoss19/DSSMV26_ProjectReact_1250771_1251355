@@ -49,6 +49,23 @@ const Strings = {
   tripDetailDefaultTitle: 'Viagem',
   tripsDurationSingular: 'dia',
   tripsDurationPlural: 'dias',
+
+  tabPlaces: 'Locais',
+  tabMap: 'Mapa',
+  tabStats: 'Estatísticas',
+  mapEmptyMessage: 'Ainda não há locais nesta viagem.',
+  mapAttribution: '© OpenStreetMap contributors © CARTO',
+  placeNoAddress: 'Sem morada',
+  statsPlaces: 'Locais visitados',
+  statsCountries: 'Países',
+  statsDistance: 'Distância total',
+  statsRating: 'Avaliação média',
+  statsDays: 'Dias de viagem',
+  placesAdd: 'Novo local',
+  placesSearchHint: 'Pesquisar local pelo nome',
+  placeDeleteMessage: 'Quer apagar este local e as suas fotografias?',
+  placesEmpty: 'Sem locais nesta viagem.',
+  placesFilterAll: 'Todas',
 };
 
 export default Strings;
