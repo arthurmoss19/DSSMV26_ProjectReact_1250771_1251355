@@ -62,3 +62,14 @@ export const tripLoaded = trip => ({
   type: TRIP_LOADED,
   payload: {trip},
 });
+
+export const categoriesLoaded = (categories) => ({
+  type: CATEGORIES_LOADED,
+  payload: {categories},
+});
+
+export const placesLoaded = (places) => ({
+  type: PLACES_LOADED,
+  payload: {places},
+});
+
