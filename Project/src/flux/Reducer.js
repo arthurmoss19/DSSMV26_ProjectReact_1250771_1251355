@@ -136,7 +136,7 @@ const reducer = (state = initialState, action) => {
         ...state,
         trip: action.payload.trip || null,
       };
-      // @section: locais
+      
     case CATEGORIES_LOADED:
       return {
         ...state,
