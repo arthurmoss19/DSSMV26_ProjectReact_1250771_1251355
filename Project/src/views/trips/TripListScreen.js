@@ -122,7 +122,6 @@ export default class TripListScreen extends Component {
       <SafeAreaView style={styles.safe} edges={['bottom']}>
         <AppHeader
           title={Strings.appName}
-          subtitle={state.session.userName}
           right={
             <TouchableOpacity onPress={this.doLogout} style={styles.logout}>
               <Text style={styles.logoutText}>{Strings.tripsMenuLogout}</Text>
@@ -159,7 +158,6 @@ export default class TripListScreen extends Component {
         <View style={styles.footer}>
           <AppButton
             title={Strings.tripsNew}
-            icon="＋"
             onPress={() => dispatch(navigate(Routes.TRIP_FORM, {}))}
           />
         </View>

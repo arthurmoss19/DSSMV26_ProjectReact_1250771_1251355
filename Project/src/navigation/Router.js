@@ -20,7 +20,6 @@ import {Colors, FontSize, Spacing} from '../util/Theme';
 function BootScreen() {
   return (
       <View style={styles.boot}>
-        <Text style={styles.bootIcon}>🧭</Text>
         <Text style={styles.bootTitle}>{Strings.appName}</Text>
         <ActivityIndicator color={Colors.primary} style={styles.bootSpinner} />
       </View>
@@ -105,9 +104,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: Colors.background,
-  },
-  bootIcon: {
-    fontSize: 56,
   },
   bootTitle: {
     marginTop: Spacing.sm,

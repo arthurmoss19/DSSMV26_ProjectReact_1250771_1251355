@@ -111,7 +111,6 @@ export default class TripFormScreen extends Component {
           onPress={() => this.setState({picker: field})}
           accessibilityRole="button">
           <Text style={styles.dateText}>{DateUtils.formatDisplayDate(value)}</Text>
-          <Text style={styles.calendarIcon}>📅</Text>
         </TouchableOpacity>
       </View>
     );
@@ -133,14 +132,12 @@ export default class TripFormScreen extends Component {
             label={Strings.tripsLabelTitle}
             value={title}
             onChangeText={(value) => this.setState({title: value})}
-            placeholder="Interrail 2026"
             editable={!loading}
           />
           <AppTextInput
             label={Strings.tripsLabelDescription}
             value={description}
             onChangeText={(value) => this.setState({description: value})}
-            placeholder="Roteiro, companhia, notas..."
             multiline
             inputStyle={styles.textArea}
             editable={!loading}
@@ -212,9 +209,6 @@ const styles = StyleSheet.create({
   dateText: {
     color: Colors.text,
     fontSize: FontSize.body,
-  },
-  calendarIcon: {
-    fontSize: 16,
   },
   save: {
     marginTop: Spacing.lg,

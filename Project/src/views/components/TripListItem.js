@@ -18,9 +18,6 @@ export default class TripListItem extends Component {
         onPress={onPress}
         onLongPress={onLongPress}
         delayLongPress={350}>
-        <View style={styles.iconBox}>
-          <Text style={styles.icon}>📍</Text>
-        </View>
         <View style={styles.body}>
           <Text numberOfLines={2} style={styles.title}>
             {trip.title}
@@ -50,18 +47,6 @@ const styles = StyleSheet.create({
     borderColor: Colors.outline,
     padding: Spacing.md,
     marginBottom: Spacing.sm,
-  },
-  iconBox: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: Colors.primarySoft,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: Spacing.sm,
-  },
-  icon: {
-    fontSize: 20,
   },
   body: {
     flex: 1,
