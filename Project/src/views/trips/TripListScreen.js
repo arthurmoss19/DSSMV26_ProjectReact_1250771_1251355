@@ -69,7 +69,7 @@ export default class TripListScreen extends Component {
     Alert.alert(trip.title, undefined, [
       {
         text: Strings.actionEdit,
-        onPress: () => dispatch(navigate(Routes.TRIP_FORM, {tripId: item.id})),
+        onPress: () => dispatch(navigate(Routes.TRIP_FORM, {tripId: trip.id})),
       },
       {
         text: Strings.actionDelete,
