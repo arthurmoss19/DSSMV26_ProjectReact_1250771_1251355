@@ -425,19 +425,16 @@ export default class PlaceFormScreen extends Component {
             <AppButton
                 title={Strings.placeFormTakePhoto}
                 variant="secondary"
-                icon="📷"
                 onPress={this.takePhoto}
                 style={styles.photoButton}
             />
             <AppButton
                 title={Strings.placeFormPickPhoto}
                 variant="secondary"
-                icon="🖼️"
                 onPress={this.pickPhoto}
                 style={styles.photoButton}
             />
           </View>
-          <Text style={styles.help}>{Strings.placeFormPhotosLimit}</Text>
         </View>
     );
   }
@@ -448,19 +445,18 @@ export default class PlaceFormScreen extends Component {
     if (address === '' && country === '') {
       return Strings.placeFormAddressEmpty;
     }
-    if (country === '') {
-      return address;
-    }
     if (address === '') {
       return country;
+    }
+    if (country === '' || address.toLowerCase().includes(country.toLowerCase())) {
+      return address;
     }
     return address + ' · ' + country;
   }
 
   render() {
     const {dispatch} = this.props;
-    const {name, categoryId, rating, latitude, longitude, categories, loading} =
-        this.state;
+    const {name, categoryId, rating, categories, loading} = this.state;
 
     return (
         <SafeAreaView style={styles.safe} edges={['bottom']}>
@@ -471,13 +467,10 @@ export default class PlaceFormScreen extends Component {
               onBack={() => dispatch(goBack())}
           />
           <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
-            <Text style={styles.section}>{Strings.placeFormSectionPlace}</Text>
-
             <AppTextInput
                 label={Strings.placeFormName}
                 value={name}
                 onChangeText={(value) => this.setState({name: value})}
-                placeholder="Torre dos Clérigos"
                 editable={!loading}
             />
 
@@ -495,43 +488,20 @@ export default class PlaceFormScreen extends Component {
 
             <Text style={styles.fieldLabel}>{Strings.placeFormRating}</Text>
             <View style={styles.ratingRow}>
-              <View style={styles.ratingStars}>
-                <RatingStars
-                    value={rating}
-                    onChange={(value) => this.setState({rating: value})}
-                    size={28}
-                />
-              </View>
-              <Text style={styles.ratingValue}>
-                {String(rating).replace('.', ',')}
-              </Text>
+              <RatingStars
+                  value={rating}
+                  onChange={(value) => this.setState({rating: value})}
+                  size={28}
+              />
             </View>
 
             <Text style={styles.section}>{Strings.placeFormSectionLocation}</Text>
             <AppButton
                 title={Strings.placeFormGetLocation}
                 variant="secondary"
-                icon="📍"
                 onPress={this.requestLocation}
                 loading={loading}
             />
-
-            <View style={styles.coordinates}>
-              <AppTextInput
-                  label={Strings.placeFormLatitude}
-                  value={latitude}
-                  onChangeText={(value) => this.setState({latitude: value})}
-                  keyboardType="numbers-and-punctuation"
-                  style={styles.coordinate}
-              />
-              <AppTextInput
-                  label={Strings.placeFormLongitude}
-                  value={longitude}
-                  onChangeText={(value) => this.setState({longitude: value})}
-                  keyboardType="numbers-and-punctuation"
-                  style={styles.coordinate}
-              />
-            </View>
 
             <View style={styles.addressBox}>
               <Text style={styles.addressText}>{this.renderAddress()}</Text>
@@ -583,23 +553,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: Spacing.md,
   },
-  ratingStars: {
-    marginRight: Spacing.sm,
-  },
-  ratingValue: {
-    color: Colors.textLight,
-    fontSize: FontSize.small,
-    fontWeight: '600',
-  },
-  coordinates: {
-    flexDirection: 'row',
-    marginTop: Spacing.sm,
-  },
-  coordinate: {
-    flex: 1,
-    marginRight: Spacing.sm,
-  },
   addressBox: {
+    marginTop: Spacing.sm,
     backgroundColor: Colors.surface,
     borderRadius: Radius.sm,
     padding: Spacing.sm,
@@ -651,11 +606,6 @@ const styles = StyleSheet.create({
   photoButton: {
     flex: 1,
     marginRight: Spacing.sm,
-  },
-  help: {
-    marginTop: Spacing.sm,
-    fontSize: FontSize.caption,
-    color: Colors.textLight,
   },
   save: {
     marginTop: Spacing.lg,

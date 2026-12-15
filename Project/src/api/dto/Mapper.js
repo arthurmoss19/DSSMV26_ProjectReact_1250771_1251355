@@ -5,10 +5,34 @@ const Mapper = {
     if (!place || !result) {
       return place;
     }
+    if (result.address && typeof result.address === 'object') {
+      const parts = result.address;
+      place.address = result.display_name || Mapper.addressFromParts(parts);
+      place.country = parts.country || '';
+      place.countryCode = parts.country_code
+        ? String(parts.country_code).toUpperCase()
+        : '';
+      return place;
+    }
     place.address = Mapper.address(result);
     place.country = result.country || '';
     place.countryCode = result.country_code || '';
     return place;
+  },
+
+  addressFromParts(parts) {
+    const values = [
+      [parts.road, parts.house_number],
+      parts.postcode,
+      parts.city || parts.town || parts.village || parts.municipality,
+      parts.country,
+    ];
+    return values
+      .map((value) =>
+        Array.isArray(value) ? value.filter(Boolean).join(' ') : value,
+      )
+      .filter(Boolean)
+      .join(', ');
   },
 
   address(result) {

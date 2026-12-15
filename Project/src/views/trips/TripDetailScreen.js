@@ -346,7 +346,6 @@ export default class TripDetailScreen extends Component {
       <SafeAreaView style={styles.safe} edges={['bottom']}>
         <AppHeader
           title={trip ? trip.title : Strings.tripDetailDefaultTitle}
-          subtitle={trip ? Strings.appName : undefined}
           onBack={() => dispatch(goBack())}
           right={
             this.isOwner() ? (
