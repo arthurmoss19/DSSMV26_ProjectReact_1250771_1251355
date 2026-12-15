@@ -90,7 +90,7 @@ export default class PlaceFormScreen extends Component {
       },
     });
   };
-  
+
   resolveCategoryId = (previous, list) => {
     const current = previous.categoryId;
     if (current && !CategoryController.isLocalId(current)) {
