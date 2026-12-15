@@ -1,11 +1,11 @@
 const ICONS = {
-  restaurant: '🍽️',
-  monument: '🏛️',
-  nature: '🌿',
-  lodging: '🛏️',
-  beach: '🏖️',
-  museum: '🖼️',
-  other: '📍',
+  restaurant: require('../../assets/icons/category_restaurant.png'),
+  monument: require('../../assets/icons/category_monument.png'),
+  nature: require('../../assets/icons/category_nature.png'),
+  lodging: require('../../assets/icons/category_lodging.png'),
+  beach: require('../../assets/icons/category_beach.png'),
+  museum: require('../../assets/icons/category_museum.png'),
+  other: require('../../assets/icons/category_other.png'),
 };
 
 export function iconFor(icon) {

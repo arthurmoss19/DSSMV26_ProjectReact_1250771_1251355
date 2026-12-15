@@ -1,5 +1,5 @@
 import React, {Component} from 'react';
-import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import {Image, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {Colors, FontSize, Radius, Spacing} from '../../util/Theme';
 import Strings from '../../util/Strings';
 import RatingStars from './RatingStars';
@@ -19,7 +19,7 @@ export default class PlaceListItem extends Component {
         onLongPress={onLongPress}
         delayLongPress={350}>
         <View style={styles.iconBox}>
-          <Text style={styles.icon}>{icon}</Text>
+          <Image source={icon} style={styles.icon} resizeMode="contain" />
         </View>
         <View style={styles.body}>
           <Text numberOfLines={2} style={styles.title}>
@@ -56,7 +56,8 @@ const styles = StyleSheet.create({
     marginRight: Spacing.sm,
   },
   icon: {
-    fontSize: 20,
+    width: 22,
+    height: 22,
   },
   body: {
     flex: 1,

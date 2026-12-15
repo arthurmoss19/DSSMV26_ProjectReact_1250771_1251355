@@ -1,8 +1,10 @@
 import React, {Component} from 'react';
-import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import {Image, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {Colors, FontSize, Radius, Spacing} from '../../util/Theme';
 import DateUtils from '../../util/DateUtils';
 import Strings from '../../util/Strings';
+
+const TRIP_ICON = require('../../assets/icons/trip.png');
 
 export default class TripListItem extends Component {
   render() {
@@ -18,6 +20,9 @@ export default class TripListItem extends Component {
         onPress={onPress}
         onLongPress={onLongPress}
         delayLongPress={350}>
+        <View style={styles.iconBox}>
+          <Image source={TRIP_ICON} style={styles.icon} resizeMode="contain" />
+        </View>
         <View style={styles.body}>
           <Text numberOfLines={2} style={styles.title}>
             {trip.title}
@@ -47,6 +52,19 @@ const styles = StyleSheet.create({
     borderColor: Colors.outline,
     padding: Spacing.md,
     marginBottom: Spacing.sm,
+  },
+  iconBox: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: Colors.primarySoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: Spacing.sm,
+  },
+  icon: {
+    width: 22,
+    height: 22,
   },
   body: {
     flex: 1,

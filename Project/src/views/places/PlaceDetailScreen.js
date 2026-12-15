@@ -190,7 +190,6 @@ export default class PlaceDetailScreen extends Component {
                 <Image source={{uri: firstPhoto}} style={styles.heroImage} />
               ) : (
                 <View style={styles.heroPlaceholder}>
-                  <Text style={styles.heroIcon}>🖼️</Text>
                   <Text style={styles.heroText}>
                     {Strings.placeDetailPhotoPlaceholder}
                   </Text>
@@ -205,14 +204,12 @@ export default class PlaceDetailScreen extends Component {
             </View>
 
             <View style={styles.infoRow}>
-              <Text style={styles.infoIcon}>📍</Text>
               <Text style={styles.infoText}>
                 {place.address ? place.address : Strings.placeNoAddress}
               </Text>
             </View>
             {place.country ? (
               <View style={styles.infoRow}>
-                <Text style={styles.infoIcon}>🌍</Text>
                 <Text style={styles.infoText}>{place.country}</Text>
               </View>
             ) : null}
@@ -255,11 +252,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: Spacing.md,
   },
-  heroIcon: {
-    fontSize: 42,
-    opacity: 0.5,
-    marginBottom: Spacing.sm,
-  },
   heroText: {
     color: Colors.textLight,
     fontSize: FontSize.small,
@@ -281,13 +273,7 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.md,
   },
   infoRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
     marginBottom: Spacing.sm,
-  },
-  infoIcon: {
-    fontSize: FontSize.body,
-    marginRight: Spacing.sm,
   },
   infoText: {
     flex: 1,

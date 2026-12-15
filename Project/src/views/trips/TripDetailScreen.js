@@ -256,7 +256,7 @@ export default class TripDetailScreen extends Component {
           }
           ListEmptyComponent={
             state.loading.places ? null : (
-              <EmptyState icon="📍" message={Strings.placesEmpty} />
+              <EmptyState message={Strings.placesEmpty} />
             )
           }
           renderItem={({item}) => (
@@ -290,7 +290,7 @@ export default class TripDetailScreen extends Component {
     return (
       <View style={styles.mapWrapper}>
         {places.length === 0 ? (
-          <EmptyState icon="🗺️" message={Strings.mapEmptyMessage} />
+          <EmptyState message={Strings.mapEmptyMessage} />
         ) : (
           <MapPreview
             places={places}
@@ -323,7 +323,7 @@ export default class TripDetailScreen extends Component {
     return (
       <ScrollView contentContainerStyle={styles.scroll}>
         {statistics.isEmpty() ? (
-          <EmptyState icon="📊" message={Strings.mapEmptyMessage} />
+          <EmptyState message={Strings.mapEmptyMessage} />
         ) : null}
         <View style={styles.statsGrid}>
           {cards.map((card) => (

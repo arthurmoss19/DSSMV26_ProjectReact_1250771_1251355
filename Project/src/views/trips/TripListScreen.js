@@ -140,7 +140,7 @@ export default class TripListScreen extends Component {
             onRefresh={this.loadTrips}
             ListEmptyComponent={
               state.loading.trips ? null : (
-                <EmptyState icon="🧳" message={Strings.tripsEmpty} />
+                <EmptyState message={Strings.tripsEmpty} />
               )
             }
             renderItem={({item}) => (
