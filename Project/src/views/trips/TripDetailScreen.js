@@ -23,7 +23,7 @@ import TripController from '../../controllers/TripController';
 import TripStatistics from '../../model/TripStatistics';
 import GeoUtils from '../../util/GeoUtils';
 import Strings from '../../util/Strings';
-import {Colors, FontSize, Radius, Spacing} from '../../util/Theme';
+import {Colors, FontSize, Spacing} from '../../util/Theme';
 import Routes from '../../navigation/Routes';
 import {
   categoriesLoaded,
@@ -274,7 +274,6 @@ export default class TripDetailScreen extends Component {
         <View style={styles.footer}>
           <AppButton
             title={Strings.placesAdd}
-            icon="＋"
             onPress={() =>
               dispatch(navigate(Routes.PLACE_FORM, {tripId: this.tripId}))
             }
@@ -325,11 +324,16 @@ export default class TripDetailScreen extends Component {
         {statistics.isEmpty() ? (
           <EmptyState message={Strings.mapEmptyMessage} />
         ) : null}
-        <View style={styles.statsGrid}>
-          {cards.map((card) => (
-            <View key={card.label} style={styles.statCard}>
-              <Text style={styles.statValue}>{card.value}</Text>
+        <View style={styles.statsList}>
+          {cards.map((card, index) => (
+            <View
+              key={card.label}
+              style={[
+                styles.statRow,
+                index < cards.length - 1 ? styles.statRowBorder : null,
+              ]}>
               <Text style={styles.statLabel}>{card.label}</Text>
+              <Text style={styles.statValue}>{card.value}</Text>
             </View>
           ))}
         </View>
@@ -413,28 +417,28 @@ const styles = StyleSheet.create({
   scroll: {
     padding: Spacing.md,
   },
-  statsGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
+  statsList: {
+    marginTop: Spacing.sm,
   },
-  statCard: {
-    width: '48%',
-    backgroundColor: Colors.white,
-    borderWidth: 1,
-    borderColor: Colors.outline,
-    borderRadius: Radius.md,
-    padding: Spacing.md,
-    marginBottom: Spacing.sm,
+  statRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: Spacing.md,
+  },
+  statRowBorder: {
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.outline,
   },
   statValue: {
-    fontSize: FontSize.heading,
+    marginLeft: Spacing.md,
+    fontSize: FontSize.body,
     fontWeight: '700',
     color: Colors.primary,
   },
   statLabel: {
-    marginTop: Spacing.xs,
-    fontSize: FontSize.caption,
+    flex: 1,
+    fontSize: FontSize.body,
     color: Colors.textLight,
   },
   menuButton: {
