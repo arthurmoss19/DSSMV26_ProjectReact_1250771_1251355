@@ -2,7 +2,7 @@ const Config = {
   RESTDB_URL: 'https://triptrail-156e.restdb.io/',
   RESTDB_KEY: 'ae1877334e88aac379363f51f3e22e5872e75',
   IMGBB_KEY: 'X',
-  POSITIONSTACK_KEY: 'X',
+  POSITIONSTACK_KEY: '8fe4312226263d6e169f209c77e37809',
 };
 
 export function isKeyMissing(key) {
