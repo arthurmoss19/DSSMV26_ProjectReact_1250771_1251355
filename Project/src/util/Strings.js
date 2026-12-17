@@ -54,7 +54,7 @@ const Strings = {
   tabMap: 'Mapa',
   tabStats: 'Estatísticas',
   mapEmptyMessage: 'Ainda não há locais nesta viagem.',
-  mapAttribution: '© OpenStreetMap contributors © CARTO',
+  mapAttribution: '© OpenStreetMap contributors',
   placeNoAddress: 'Sem morada',
   statsPlaces: 'Locais visitados',
   statsCountries: 'Países',

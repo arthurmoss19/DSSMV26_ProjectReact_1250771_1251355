@@ -10,7 +10,8 @@ import {Colors, FontSize, Radius} from '../../util/Theme';
 import Strings from '../../util/Strings';
 
 const TILE_SIZE = 256;
-const TILE_URL = 'https://a.basemaps.cartocdn.com/rastertiles/voyager';
+const TILE_URL = 'https://tile.openstreetmap.org';
+const TILE_HEADERS = {'User-Agent': 'TripTrail/1.0 (student project)'};
 
 function lonToTileX(lon, zoom) {
   return ((lon + 180) / 360) * Math.pow(2, zoom);
@@ -100,7 +101,7 @@ export default class MapPreview extends Component {
         {tiles.map((tile) => (
           <Image
             key={tile.key}
-            source={{uri: tile.uri}}
+            source={{uri: tile.uri, headers: TILE_HEADERS}}
             style={[styles.tile, {left: tile.left, top: tile.top}]}
             fadeDuration={0}
           />
