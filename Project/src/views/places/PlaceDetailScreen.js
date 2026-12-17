@@ -150,7 +150,9 @@ export default class PlaceDetailScreen extends Component {
         {photos.map(photo => (
           <Image
             key={photo.id}
-            source={{uri: PhotoController.mediaUrl(photo)}}
+            source={PhotoController.imageSource(
+              PhotoController.mediaUrl(photo),
+            )}
             style={styles.galleryImage}
             resizeMode="cover"
           />
@@ -187,7 +189,10 @@ export default class PlaceDetailScreen extends Component {
           <ScrollView contentContainerStyle={styles.scroll}>
             <View style={styles.hero}>
               {firstPhoto ? (
-                <Image source={{uri: firstPhoto}} style={styles.heroImage} />
+                <Image
+                  source={PhotoController.imageSource(firstPhoto)}
+                  style={styles.heroImage}
+                />
               ) : (
                 <View style={styles.heroPlaceholder}>
                   <Text style={styles.heroText}>

@@ -55,6 +55,8 @@ const Strings = {
   tabStats: 'Estatísticas',
   mapEmptyMessage: 'Ainda não há locais nesta viagem.',
   mapAttribution: '© OpenStreetMap contributors',
+  mapZoomIn: 'Aumentar o zoom do mapa',
+  mapZoomOut: 'Diminuir o zoom do mapa',
   placeNoAddress: 'Sem morada',
   statsPlaces: 'Locais visitados',
   statsCountries: 'Países',

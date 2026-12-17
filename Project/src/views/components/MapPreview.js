@@ -1,6 +1,7 @@
 import React, {Component} from 'react';
 import {
   Image,
+  PanResponder,
   StyleSheet,
   Text,
   TouchableOpacity,
@@ -12,6 +13,8 @@ import Strings from '../../util/Strings';
 const TILE_SIZE = 256;
 const TILE_URL = 'https://tile.openstreetmap.org';
 const TILE_HEADERS = {'User-Agent': 'TripTrail/1.0 (student project)'};
+const MIN_ZOOM = 2;
+const MAX_ZOOM = 19;
 
 function lonToTileX(lon, zoom) {
   return ((lon + 180) / 360) * Math.pow(2, zoom);
@@ -25,10 +28,61 @@ function latToTileY(lat, zoom) {
   );
 }
 
+function clamp(value, min, max) {
+  return Math.min(Math.max(value, min), max);
+}
+
 export default class MapPreview extends Component {
   constructor(props) {
     super(props);
-    this.state = {width: 0, height: 0};
+    this.state = {width: 0, height: 0, view: null};
+    this.panStart = null;
+    this.panResponder = PanResponder.create({
+      onStartShouldSetPanResponder: () => false,
+      onMoveShouldSetPanResponder: (event, gesture) =>
+        Math.abs(gesture.dx) > 4 || Math.abs(gesture.dy) > 4,
+      onPanResponderGrant: (event, gesture) => {
+        this.panStart = {
+          view: this.currentView(),
+          dx: gesture.dx,
+          dy: gesture.dy,
+        };
+      },
+      onPanResponderMove: (event, gesture) => {
+        const start = this.panStart;
+        if (!start) {
+          return;
+        }
+        const {width, height} = this.state;
+        const scale = TILE_SIZE * Math.pow(2, start.view.zoom);
+        const u = start.view.u - (gesture.dx - start.dx) / scale;
+        const v = start.view.v - (gesture.dy - start.dy) / scale;
+        this.setState({
+          view: this.clampView({zoom: start.view.zoom, u, v}, width, height),
+        });
+      },
+      onPanResponderRelease: () => {
+        this.panStart = null;
+      },
+      onPanResponderTerminate: () => {
+        this.panStart = null;
+      },
+    });
+  }
+
+  componentDidUpdate(prevProps) {
+    if (
+      this.state.view &&
+      this.placesKey(prevProps.places) !== this.placesKey(this.props.places)
+    ) {
+      this.setState({view: null});
+    }
+  }
+
+  placesKey(places) {
+    return (places || [])
+      .map((place) => place.id + ':' + place.latitude + ',' + place.longitude)
+      .join('|');
   }
 
   onLayout = (event) => {
@@ -36,15 +90,11 @@ export default class MapPreview extends Component {
     this.setState({width, height});
   };
 
-  bestZoom(places) {
-    if (!places || places.length === 0) {
+  bestZoom(places, width, height) {
+    if (!places || places.length === 0 || !width || !height) {
       return 12;
     }
-    const {width, height} = this.state;
-    if (!width || !height) {
-      return 12;
-    }
-    for (let zoom = 16; zoom >= 2; zoom -= 1) {
+    for (let zoom = 16; zoom >= MIN_ZOOM; zoom -= 1) {
       const xs = places.map((place) => lonToTileX(place.longitude, zoom));
       const ys = places.map((place) => latToTileY(place.latitude, zoom));
       const spanX = (Math.max(...xs) - Math.min(...xs)) * TILE_SIZE;
@@ -53,24 +103,66 @@ export default class MapPreview extends Component {
         return zoom;
       }
     }
-    return 2;
+    return MIN_ZOOM;
   }
+
+  computeAutoView(places, width, height) {
+    const list = places || [];
+    const zoom = this.bestZoom(list, width, height);
+    if (list.length === 0 || !width || !height) {
+      return {zoom, u: 0.5, v: 0.5};
+    }
+    const xs = list.map((place) => lonToTileX(place.longitude, zoom));
+    const ys = list.map((place) => latToTileY(place.latitude, zoom));
+    const centerX = (Math.max(...xs) + Math.min(...xs)) / 2;
+    const centerY = (Math.max(...ys) + Math.min(...ys)) / 2;
+    const max = Math.pow(2, zoom);
+    return {zoom, u: centerX / max, v: centerY / max};
+  }
+
+  clampView(view, width, height) {
+    const max = Math.pow(2, view.zoom);
+    const halfH = height / 2 / TILE_SIZE;
+    const u = ((view.u % 1) + 1) % 1;
+    const centerY = view.v * max;
+    const v = max <= halfH * 2 ? 0.5 : clamp(centerY, halfH, max - halfH) / max;
+    return {zoom: view.zoom, u, v};
+  }
+
+  currentView() {
+    const list = this.props.places || [];
+    const {width, height} = this.state;
+    return this.state.view || this.computeAutoView(list, width, height);
+  }
+
+  changeZoom = (delta) => {
+    const current = this.currentView();
+    const zoom = clamp(current.zoom + delta, MIN_ZOOM, MAX_ZOOM);
+    if (zoom === current.zoom) {
+      return;
+    }
+    const {width, height} = this.state;
+    this.setState({
+      view: this.clampView(
+        {zoom, u: current.u, v: current.v},
+        width,
+        height,
+      ),
+    });
+  };
 
   render() {
     const {places, onPressPlace} = this.props;
     const {width, height} = this.state;
     const list = places || [];
+    const view = this.currentView();
+    const zoom = view.zoom;
+    const max = Math.pow(2, zoom);
+    const centerX = view.u * max;
+    const centerY = view.v * max;
 
-    const zoom = this.bestZoom(list);
     const xs = list.map((place) => lonToTileX(place.longitude, zoom));
     const ys = list.map((place) => latToTileY(place.latitude, zoom));
-
-    const centerX = xs.length
-      ? (Math.max(...xs) + Math.min(...xs)) / 2
-      : 0;
-    const centerY = ys.length
-      ? (Math.max(...ys) + Math.min(...ys)) / 2
-      : 0;
 
     const tiles = [];
     if (width > 0) {
@@ -78,7 +170,6 @@ export default class MapPreview extends Component {
       const lastX = Math.floor(centerX + width / 2 / TILE_SIZE);
       const firstY = Math.floor(centerY - height / 2 / TILE_SIZE);
       const lastY = Math.floor(centerY + height / 2 / TILE_SIZE);
-      const max = Math.pow(2, zoom);
 
       for (let x = firstX; x <= lastX; x += 1) {
         for (let y = firstY; y <= lastY; y += 1) {
@@ -87,7 +178,7 @@ export default class MapPreview extends Component {
           }
           const wrappedX = ((x % max) + max) % max;
           tiles.push({
-            key: x + '-' + y,
+            key: zoom + '-' + x + '-' + y,
             uri: TILE_URL + '/' + zoom + '/' + wrappedX + '/' + y + '.png',
             left: (x - centerX) * TILE_SIZE + width / 2,
             top: (y - centerY) * TILE_SIZE + height / 2,
@@ -97,7 +188,10 @@ export default class MapPreview extends Component {
     }
 
     return (
-      <View style={styles.container} onLayout={this.onLayout}>
+      <View
+        style={styles.container}
+        onLayout={this.onLayout}
+        {...this.panResponder.panHandlers}>
         {tiles.map((tile) => (
           <Image
             key={tile.key}
@@ -129,6 +223,31 @@ export default class MapPreview extends Component {
               );
             })
           : null}
+
+        <View style={styles.zoomControls}>
+          <TouchableOpacity
+            style={[
+              styles.zoomButton,
+              zoom >= MAX_ZOOM && styles.zoomButtonDisabled,
+            ]}
+            onPress={() => this.changeZoom(1)}
+            disabled={zoom >= MAX_ZOOM}
+            accessibilityRole="button"
+            accessibilityLabel={Strings.mapZoomIn}>
+            <Text style={styles.zoomButtonText}>+</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={[
+              styles.zoomButton,
+              zoom <= MIN_ZOOM && styles.zoomButtonDisabled,
+            ]}
+            onPress={() => this.changeZoom(-1)}
+            disabled={zoom <= MIN_ZOOM}
+            accessibilityRole="button"
+            accessibilityLabel={Strings.mapZoomOut}>
+            <Text style={styles.zoomButtonText}>−</Text>
+          </TouchableOpacity>
+        </View>
 
         <View style={styles.attribution}>
           <Text style={styles.attributionText}>{Strings.mapAttribution}</Text>
@@ -178,6 +297,32 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255,255,255,0.85)',
     paddingHorizontal: 4,
     borderRadius: 4,
+  },
+  zoomControls: {
+    position: 'absolute',
+    left: 8,
+    bottom: 8,
+  },
+  zoomButton: {
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    marginTop: 8,
+    backgroundColor: Colors.white,
+    borderWidth: 1,
+    borderColor: Colors.outline,
+    alignItems: 'center',
+    justifyContent: 'center',
+    elevation: 2,
+  },
+  zoomButtonDisabled: {
+    opacity: 0.4,
+  },
+  zoomButtonText: {
+    fontSize: 22,
+    lineHeight: 24,
+    fontWeight: '600',
+    color: Colors.primary,
   },
   attribution: {
     position: 'absolute',

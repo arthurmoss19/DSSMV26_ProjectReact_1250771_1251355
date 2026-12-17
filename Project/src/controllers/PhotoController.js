@@ -1,5 +1,7 @@
 import PhotoRepository from '../repository/PhotoRepository';
 
+const REMOTE_HEADERS = {'User-Agent': 'TripTrail/1.0 (student project)'};
+
 export default class PhotoController {
   constructor() {
     this.photos = new PhotoRepository();
@@ -19,5 +21,15 @@ export default class PhotoController {
 
   static mediaUrl(photo) {
     return PhotoRepository.mediaUrl(photo);
+  }
+
+  static imageSource(uri) {
+    if (!uri) {
+      return {uri: ''};
+    }
+    if (uri.indexOf('http://') === 0 || uri.indexOf('https://') === 0) {
+      return {uri: uri, headers: REMOTE_HEADERS};
+    }
+    return {uri: uri};
   }
 }

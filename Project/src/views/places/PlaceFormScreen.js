@@ -389,7 +389,9 @@ export default class PlaceFormScreen extends Component {
             {existingPhotos.map((photo) => (
                 <View key={photo.id} style={styles.thumbBox}>
                   <Image
-                      source={{uri: PhotoController.mediaUrl(photo)}}
+                      source={PhotoController.imageSource(
+                          PhotoController.mediaUrl(photo),
+                      )}
                       style={styles.thumb}
                       resizeMode="cover"
                   />
