@@ -97,6 +97,14 @@ const Strings = {
   cameraUnavailable: 'Não foi possível abrir a câmara.',
   cameraPermissionDenied: 'Permissão de câmara recusada.',
   galleryUnavailable: 'Não foi encontrada uma aplicação de galeria.',
+  galleryPermissionDenied: 'Permissão de galeria recusada.',
+  permissionAllow: 'Permitir',
+  cameraPermissionTitle: 'Permissão de câmara',
+  cameraPermissionMessage:
+    'A app precisa de acesso à câmara para tirar fotografias dos locais.',
+  galleryPermissionTitle: 'Permissão de galeria',
+  galleryPermissionMessage:
+    'A app precisa de acesso à galeria para escolher fotografias dos locais.',
   locationUnavailable: 'Não foi possível obter a posição.',
   locationPermissionDenied: 'Permissão de localização recusada.',
 };

@@ -230,28 +230,102 @@ export default class PlaceFormScreen extends Component {
     }));
   };
 
-  takePhoto = () => {
+  requestCameraPermission = async () => {
+    if (Platform.OS !== 'android') {
+      return true;
+    }
+    try {
+      const granted = await PermissionsAndroid.request(
+          PermissionsAndroid.PERMISSIONS.CAMERA,
+          {
+            title: Strings.cameraPermissionTitle,
+            message: Strings.cameraPermissionMessage,
+            buttonPositive: Strings.permissionAllow,
+            buttonNegative: Strings.actionCancel,
+          },
+      );
+      return granted === PermissionsAndroid.RESULTS.GRANTED;
+    } catch (error) {
+      return false;
+    }
+  };
+
+  requestGalleryPermission = async () => {
+    if (Platform.OS !== 'android') {
+      return true;
+    }
+    const permission =
+        Platform.Version >= 33
+            ? PermissionsAndroid.PERMISSIONS.READ_MEDIA_IMAGES
+            : PermissionsAndroid.PERMISSIONS.READ_EXTERNAL_STORAGE;
+    try {
+      const granted = await PermissionsAndroid.request(permission, {
+        title: Strings.galleryPermissionTitle,
+        message: Strings.galleryPermissionMessage,
+        buttonPositive: Strings.permissionAllow,
+        buttonNegative: Strings.actionCancel,
+      });
+      if (granted === PermissionsAndroid.RESULTS.GRANTED) {
+        return true;
+      }
+      if (
+        Platform.Version >= 34 &&
+        permission === PermissionsAndroid.PERMISSIONS.READ_MEDIA_IMAGES
+      ) {
+        return PermissionsAndroid.check(
+            PermissionsAndroid.PERMISSIONS.READ_MEDIA_VISUAL_USER_SELECTED,
+        );
+      }
+      return false;
+    } catch (error) {
+      return false;
+    }
+  };
+
+  takePhoto = async () => {
     const {dispatch} = this.props;
+    const granted = await this.requestCameraPermission();
+    if (!granted) {
+      dispatch(showNotice(Strings.cameraPermissionDenied));
+      return;
+    }
     launchCamera(ImageUtils.pickerOptions(), (response) => {
       if (response.didCancel) {
         return;
       }
       if (response.errorCode) {
-        dispatch(showNotice(Strings.cameraPermissionDenied));
+        dispatch(
+            showNotice(
+                response.errorCode === 'camera_unavailable'
+                    ? Strings.cameraUnavailable
+                    : Strings.cameraPermissionDenied,
+            ),
+        );
         return;
       }
       this.addPendingPhotos(ImageUtils.fromPickerResponse(response));
     });
   };
 
-  pickPhoto = () => {
+  pickPhoto = async () => {
     const {dispatch} = this.props;
+    const granted = await this.requestGalleryPermission();
+    if (!granted) {
+      dispatch(showNotice(Strings.galleryPermissionDenied));
+      return;
+    }
     launchImageLibrary(ImageUtils.pickerOptions(), (response) => {
       if (response.didCancel) {
         return;
       }
       if (response.errorCode) {
-        dispatch(showNotice(Strings.galleryUnavailable));
+        dispatch(
+            showNotice(
+                response.errorCode === 'permission'
+                    ? Strings.galleryPermissionDenied
+                    : Strings.galleryUnavailable,
+            ),
+        );
         return;
       }
       this.addPendingPhotos(ImageUtils.fromPickerResponse(response));
